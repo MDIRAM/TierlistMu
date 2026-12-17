@@ -27,13 +27,30 @@ Buka alamat yang dicetak Vite. Editor menggunakan React, TypeScript, dnd-kit dan
 
 | Perintah | Fungsi |
 | --- | --- |
-| `npm test` | Menguji logika pemindahan dan pengurutan item |
+| `npm test` | Menguji aturan board serta undo dan redo |
+| `npm run format` | Merapikan kode aplikasi dan skrip dengan Prettier |
+| `npm run check` | Menjalankan pemeriksaan format, unit test, TypeScript, dan build yang sama dengan CI |
 | `npm run build` | Memeriksa tipe dan membuat situs statis di dist |
 | `npm run preview` | Meninjau hasil build |
-| `node scripts/check.mjs` | Menguji hasil build di Edge dan memperbarui screenshot README |
+| `npm run test:browser` | Membuat build dan menguji editor di Edge melalui Playwright |
+| `node scripts/check.mjs --screenshot` | Menguji build yang sudah ada sekaligus memperbarui screenshot README |
 
-Untuk menerbitkan hasil build, pilih GitHub Actions sebagai sumber Pages lalu jalankan workflow **Web** secara manual dari main. Push dan pull request hanya menjalankan pengujian dan build.
+Untuk menerbitkan hasil build, pilih GitHub Actions sebagai sumber Pages lalu jalankan workflow **Web** secara manual dari main. Push dan pull request menjalankan `npm run check`.
+
+## Struktur kode
+
+| Lokasi | Tanggung jawab |
+| --- | --- |
+| [src/main.tsx](src/main.tsx) | Memuat data awal dan menjalankan React |
+| [src/App.tsx](src/App.tsx) | Menyusun halaman, pintasan keyboard, dan clipboard |
+| [src/board](src/board) | Model data, aturan ranking, riwayat perubahan, unit test, dan data demo |
+| [src/editor](src/editor) | Komponen editor, dialog, drag and drop, dan koordinasi state |
+| [src/images](src/images) | Pembuatan thumbnail dan ekspor PNG dengan Canvas |
+| [src/storage](src/storage) | Memuat dan menyimpan koleksi board di IndexedDB |
+| [src/styles](src/styles) | Tema dan tata letak responsif |
+
+Saat mengubah aturan ranking, mulai dari [model.ts](src/board/model.ts) dan tambahkan kasus di [model.test.ts](src/board/model.test.ts). Baris terakhir selalu menampung item yang belum diurutkan. Operasi pengeditan mengembalikan board baru agar undo bisa memulihkan versi sebelumnya. Riwayat menyimpan hingga 30 perubahan selama board aktif dan direset saat berganti board.
 
 ## Versi desktop
 
-Versi pertama dibuat dengan Java Swing. [Kode Java asli](ProjekTier/republic/src/tierlist) tetap tersedia dengan entry point `Main.java`. Versi web menyimpan board secara terpisah.
+Versi pertama dibuat dengan Java Swing. [Kode Java asli](legacy/java-swing/src/tierlist) tetap tersedia dengan entry point [Main.java](legacy/java-swing/src/tierlist/Main.java). Versi web menyimpan board secara terpisah.

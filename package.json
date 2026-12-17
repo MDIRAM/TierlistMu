@@ -7,6 +7,10 @@
     "dev": "vite",
     "build": "tsc && vite build --base=./",
     "test": "vitest run --pool=threads",
+    "test:browser": "npm run build && node scripts/check.mjs",
+    "format": "prettier --write src scripts",
+    "format:check": "prettier --check src scripts",
+    "check": "npm run format:check && npm test && npm run build",
     "preview": "vite preview"
   },
   "dependencies": {

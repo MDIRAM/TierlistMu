@@ -13,7 +13,9 @@ try {
   p.on("pageerror", console.error);
   await p.goto("http://127.0.0.1:4198");
   await p.getByText("Tersimpan lokal", { exact: false }).waitFor();
-  await p.screenshot({ path: "docs/editor.png", fullPage: true });
+  if (process.argv.includes("--screenshot")) {
+    await p.screenshot({ path: "docs/editor.png", fullPage: true });
+  }
   const first = p.locator(".line").first();
   await p.locator(".pool .tile").first().hover();
   await p.mouse.down();
@@ -43,6 +45,15 @@ try {
   await p.locator("dialog").getByText("S", { exact: true }).click();
   await expect(first.locator(".tile")).toHaveCount(1);
   expect(await p.evaluate(() => document.body.scrollWidth)).toBe(360);
+  await p.getByTitle("Atur tier S", { exact: true }).click();
+  await p.getByTitle("Hapus tier").click();
+  await expect(p.locator(".pool .tile")).toHaveCount(1);
+  await p.getByTitle("Urungkan").click();
+  await expect(first.locator(".tile")).toHaveCount(1);
+  await p.getByText("Board saya").click();
+  await p.getByText("Loot RPG Favorit").click();
+  await expect(first.locator(".tile")).toHaveCount(4);
+  await expect(p.getByTitle("Urungkan")).toBeDisabled();
   console.log("Browser checks passed");
 } finally {
   await browser?.close();
