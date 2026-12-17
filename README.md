@@ -1,29 +1,39 @@
 # TierlistMu
 
-Bikin tier list di browser tanpa akun. Coba susun loot RPG di board contoh, atau buka **Board saya → Board baru** untuk mulai dari nol.
+Susun gambar ke dalam tier, sesuaikan label dan warnanya, lalu unduh hasilnya sebagai PNG. TierlistMu berjalan di browser tanpa akun. Gambar diproses dan disimpan di perangkat pengguna.
 
-![Editor TierlistMu dengan contoh loot RPG](docs/editor.png)
+[Petunjuk menjalankan](#menjalankan-di-komputer-sendiri) · [Laporan proyek](docs/laporan-proyek.md) · [Versi Java Swing](legacy/java-swing/README.md)
 
-## Cara pakai
+![Editor TierlistMu dengan contoh loot RPG dan enam tier berwarna](docs/editor.png)
 
-- Unggah beberapa gambar sekaligus, tempel dari clipboard, atau jatuhkan file ke area **Belum diurutkan**. Gambar dipotong persegi dari tengah.
-- Geser item untuk menyusun ranking. Di layar sentuh, tahan sebelum menggeser atau ketuk item untuk memilih tier.
-- Klik label tier untuk mengganti warna, nama, dan urutan. Menghapus tier mengembalikan isinya ke area bawah.
-- Gunakan Ctrl/Cmd + Z untuk membatalkan perubahan dan Ctrl/Cmd + Shift + Z untuk mengulanginya.
-- Klik **Ekspor PNG** untuk mengunduh ranking. Item yang belum diurutkan tidak ikut diekspor.
+## Menjalankan di komputer sendiri
 
-Board disimpan di IndexedDB pada browser dan alamat situs yang sama. Menghapus data situs juga menghapus board. File PNG hanya menyimpan tampilan akhir.
-
-## Pengembangan lokal
-
-Gunakan Node.js 24 atau 26 dan npm.
+Gunakan Node.js 24 atau 26 dan npm. Dari direktori yang berisi `package.json`, jalankan perintah berikut.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Buka alamat yang dicetak Vite. Editor menggunakan React, TypeScript, dnd-kit dan Canvas.
+Buka alamat yang ditampilkan Vite di terminal. Saat pertama kali dibuka, editor menampilkan contoh **Loot RPG Favorit**.
+
+## Membuat tier list pertama
+
+1. Pilih **Board saya → Board baru**, beri judul, lalu klik **Simpan**. Untuk mencoba contoh tanpa mengubah aslinya, pilih **Duplikat** di daftar board.
+2. Klik **Unggah gambar**, tempel gambar dari clipboard, atau jatuhkan beberapa file ke area **Belum diurutkan**. Editor memotong bagian tengah gambar menjadi persegi.
+3. Geser gambar ke tier tujuan dan atur posisinya. Di layar sentuh, tahan sebelum menggeser atau ketuk gambar untuk memilih tier.
+4. Klik label tier untuk mengubah nama, warna, atau urutannya. Saat tier dihapus, isinya kembali ke **Belum diurutkan**.
+5. Pilih **Ekspor PNG**. Hanya item yang sudah masuk tier yang ikut diekspor.
+
+Gunakan `Ctrl/Cmd + Z` untuk membatalkan perubahan dan `Ctrl/Cmd + Shift + Z` untuk mengulanginya.
+
+> **Penyimpanan lokal**
+>
+> Tunggu sampai muncul **Tersimpan lokal** sebelum menutup tab. Buka kembali dengan browser, profil, dan alamat yang sama. Menghapus data situs akan menghapus board. PNG menyimpan tampilan akhir dan tidak bisa memulihkan board untuk diedit.
+
+## Pengembangan
+
+Editor menggunakan React, TypeScript, Vite, dnd-kit, Canvas, dan IndexedDB. [Laporan proyek](docs/laporan-proyek.md#arsitektur-aplikasi) menjelaskan pembagian modul dan alur data.
 
 | Perintah | Fungsi |
 | --- | --- |
@@ -36,21 +46,3 @@ Buka alamat yang dicetak Vite. Editor menggunakan React, TypeScript, dnd-kit dan
 | `node scripts/check.mjs --screenshot` | Menguji build yang sudah ada sekaligus memperbarui screenshot README |
 
 Untuk menerbitkan hasil build, pilih GitHub Actions sebagai sumber Pages lalu jalankan workflow **Web** secara manual dari main. Push dan pull request menjalankan `npm run check`.
-
-## Struktur kode
-
-| Lokasi | Tanggung jawab |
-| --- | --- |
-| [src/main.tsx](src/main.tsx) | Memuat data awal dan menjalankan React |
-| [src/App.tsx](src/App.tsx) | Menyusun halaman, pintasan keyboard, dan clipboard |
-| [src/board](src/board) | Model data, aturan ranking, riwayat perubahan, unit test, dan data demo |
-| [src/editor](src/editor) | Komponen editor, dialog, drag and drop, dan koordinasi state |
-| [src/images](src/images) | Pembuatan thumbnail dan ekspor PNG dengan Canvas |
-| [src/storage](src/storage) | Memuat dan menyimpan koleksi board di IndexedDB |
-| [src/styles](src/styles) | Tema dan tata letak responsif |
-
-Saat mengubah aturan ranking, mulai dari [model.ts](src/board/model.ts) dan tambahkan kasus di [model.test.ts](src/board/model.test.ts). Baris terakhir selalu menampung item yang belum diurutkan. Operasi pengeditan mengembalikan board baru agar undo bisa memulihkan versi sebelumnya. Riwayat menyimpan hingga 30 perubahan selama board aktif dan direset saat berganti board.
-
-## Versi desktop
-
-Versi pertama dibuat dengan Java Swing. [Kode Java asli](legacy/java-swing/src/tierlist) tetap tersedia dengan entry point [Main.java](legacy/java-swing/src/tierlist/Main.java). Versi web menyimpan board secara terpisah.
